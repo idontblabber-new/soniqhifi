@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Collection | AUDIUNIQ HiFi</title>
+  <meta name="description" content="Speakers, preamplifiers, AV receivers and projectors from McIntosh, Sonus Faber, Davis Acoustics, NAD, Arcam, JVC and BenQ.">
+  <meta name="theme-color" content="#0b0b0a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div id="nav"></div>
+<main id="main">
+  <section class="p-hero">
+    <div class="wrap">
+      <p class="eyebrow">The collection · 20 pieces · 7 brands</p>
+      <h1 class="head"><span class="mask"><span>Curated for</span></span><span class="mask"><span>the <span class="serif">serious</span> room.</span></span></h1>
+      <div class="p-hero-row">
+        <p class="lead">Every piece here is one we demo, install and stand behind. Open any product for details, or tap <strong style="color:var(--bone)">Audition</strong> on a speaker to hear its character.</p>
+        <a class="btn btn-line" href="contact.html">Ask an expert <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <div class="shop-bar">
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap">
+      <div class="filters" role="group" aria-label="Filter by category" data-cats></div>
+      <div class="shop-tools">
+        <span class="count" data-count role="status" aria-live="polite"></span>
+        <label class="select"><span class="sr-only">Sort</span><select data-sort><option value="featured">Featured</option><option value="low">Price ↑</option><option value="high">Price ↓</option></select></label>
+      </div>
+    </div>
+  </div>
+  <section class="section" style="padding-top:1.5rem" aria-label="Products">
+    <div class="wrap">
+      <div class="brand-row" role="group" aria-label="Filter by brand" data-brands></div>
+      <div class="grid-products" data-grid></div>
+    </div>
+  </section>
+  <section class="cta" style="min-height:70vh" aria-labelledby="c-cta">
+    <img class="bg" data-speed="0.1" src="assets/img/rooms/stereo-room-2400.jpg" alt="" loading="lazy" width="2400" height="1350">
+    <div class="cta-in">
+      <h2 class="head h2" id="c-cta"><span class="mask"><span>Hear it before</span></span><span class="mask"><span class="serif amber">you own it.</span></span></h2>
+      <p class="lead">Every product in the collection is available to audition at our Jayanagar experience centre.</p>
+      <div class="cta-actions"><a class="btn btn-amber" href="contact.html">Book an audition <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </section>
+</main>
+<div class="pd" data-pd role="dialog" aria-modal="true" aria-labelledby="pd-title" hidden></div>
+<div class="modal" data-audition-modal role="dialog" aria-modal="true" aria-labelledby="aud-title" hidden>
+  <div class="scrim" data-close></div>
+  <div class="modal-box">
+    <button class="modal-close" type="button" data-close aria-label="Close audition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="lab-screen">
+      <video muted playsinline loop preload="none" aria-hidden="true"></video><video muted playsinline loop preload="none" aria-hidden="true"></video><video muted playsinline loop preload="none" aria-hidden="true"></video>
+      <canvas class="lab-viz" aria-hidden="true"></canvas><div class="lab-idle"><p>Loading…</p></div>
+    </div>
+    <div class="panel" style="background:none;border:0;padding:.5rem 0">
+      <p class="eyebrow">Audition</p>
+      <h2 class="head" id="aud-title" data-now="product" style="font-size:1.8rem;margin-right:3rem"></h2>
+      <div><p class="now-genre" data-now="genre"></p><p class="now-meta" data-now="meta"></p></div>
+      <dl class="specs" data-now="specs"></dl>
+      <div class="controls">
+        <button class="round" type="button" data-action="stop" aria-label="Stop playback"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg></button>
+        <label class="vol"><span class="sr-only">Volume</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4Z"/></svg><input type="range" min="0" max="1" step="0.01" value="0.8" data-action="volume"></label>
+      </div>
+      <p class="sr-only" aria-live="polite" data-now="status"></p>
+    </div>
+  </div>
+</div>
+
+
+<script src="assets/js/products-data.js"></script>
+<script src="assets/js/sound-lab.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
