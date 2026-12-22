@@ -1027,3 +1027,52 @@ body { font-size: 1rem; line-height: 1.6; }
   .step-card p { align-self: start; }
   .step-dot { top: 50%; transform: translateY(-50%); }
 }
+
+/* ---------- header update: Brands · Contact us · cart (no menu, no sound toggle) ---------- */
+.nav-right { gap: .5rem; }
+.nav-cta { min-height: 42px; padding: 0 1.25rem; font-size: .88rem; box-shadow: none; }
+.cart { width: 40px; height: 40px; margin-right: -4px; }
+.cart svg { width: 19px; height: 19px; }
+.cart b { top: 2px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; font-size: .6rem; }
+.pc-foot { justify-content: flex-end; }
+@media (max-width: 860px) {
+  .nav-link { display: inline-flex; padding: 0 .6rem; }
+}
+@media (max-width: 480px) {
+  .nav-right { gap: .2rem; }
+  .nav-link { padding: 0 .45rem; font-size: .85rem; }
+  .nav-cta { min-height: 40px; padding: 0 .9rem; font-size: .82rem; }
+}
+
+/* ---------- Soniq HiFi logo + service cards ---------- */
+.logo img { display: block; height: 34px; width: auto; }
+.foot .logo img { height: 44px; }
+.b-stat .b-icon { background: rgba(10,10,9,.12); color: var(--ink); border-color: rgba(10,10,9,.2); }
+@media (max-width: 480px) { .nav-in .logo img { height: 28px; } }
+@media (max-width: 360px) { .nav-in .logo img { height: 24px; } }
+
+/* ---------- Instagram link in header ---------- */
+.nav-ig { width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; color: var(--text); transition: color var(--dur); }
+.nav-ig svg { width: 19px; height: 19px; }
+.nav-ig:hover { color: var(--amber); }
+.nav-in .logo, .nav-right > * { flex: none; }
+.logo img { width: auto; }
+@media (max-width: 480px) {
+  .nav-in .logo img { height: 24px; }
+  .nav-right { gap: .1rem; }
+  .nav-link { padding: 0 .35rem; }
+  .nav-cta { padding: 0 .75rem; }
+  .nav-ig, .cart { width: 36px; }
+}
+
+/* ---------- sound toggle back at the right end (cart removed from header) ---------- */
+.nav-right .snd { min-height: 38px; padding: 0 .75rem; gap: .45rem; font-size: .8rem; margin-right: -.5rem; }
+@media (max-width: 640px) { .nav-right .snd { padding: 0 .6rem; margin-right: -.4rem; } }
+
+/* ---------- floating WhatsApp button ---------- */
+.wa-float { position: fixed; right: max(1.25rem, env(safe-area-inset-right)); bottom: max(1.25rem, env(safe-area-inset-bottom)); z-index: calc(var(--z-modal) - 1); width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: #25D366; color: #fff; box-shadow: 0 0 0 7px rgba(37, 211, 102, .16), 0 10px 28px -8px rgba(0, 0, 0, .6); transition: transform 200ms var(--ease), box-shadow var(--dur); -webkit-tap-highlight-color: transparent; }
+.wa-float svg { width: 30px; height: 30px; }
+.wa-float:hover { transform: scale(1.06); box-shadow: 0 0 0 10px rgba(37, 211, 102, .2), 0 12px 32px -8px rgba(0, 0, 0, .65); }
+.wa-float:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (max-width: 640px) { .wa-float { width: 52px; height: 52px; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); } .wa-float svg { width: 27px; height: 27px; } }
+@media (max-height: 500px) and (orientation: landscape) { .wa-float { width: 46px; height: 46px; bottom: .75rem; right: .75rem; } .wa-float svg { width: 24px; height: 24px; } }

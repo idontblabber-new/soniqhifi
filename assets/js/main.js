@@ -40,36 +40,15 @@
     <a class="skip" href="#main">Skip to content</a>
     <header class="nav" id="top">
       <div class="wrap nav-in">
-        <a class="logo" href="index.html" aria-label="AUDIUNIQ HiFi home">AUDIUNIQ<i aria-hidden="true"></i><small>HiFi</small></a>
+        <a class="logo" href="index.html"><img src="assets/img/soniq-hifi-logo.png" alt="Soniq HiFi, Sound &amp; Cinema" width="612" height="131"></a>
         <div class="nav-right">
-          <a class="nav-link" href="collection.html">Collection</a>
-          <a class="nav-link" href="contact.html">Book a screening</a>
+          <a class="nav-link" href="collection.html">Brands</a>
+          <a class="btn btn-amber nav-cta" href="contact.html">Contact us</a>
+          <a class="nav-ig" href="https://www.instagram.com/soniq_hifi/" target="_blank" rel="noopener" aria-label="Soniq HiFi on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
           <button class="snd" type="button" data-snd aria-pressed="false" aria-label="Turn site sound on"><span class="snd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="snd-lbl" data-snd-lbl>Sound</span></button>
-          <a class="cart" href="collection.html" aria-label="Cart, 0 items" data-cart-link>${I.bag}<b data-cart-count>0</b></a>
-          <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span class="lbl">Menu</span><span class="bars" aria-hidden="true"><i></i><i></i></span></button>
         </div>
       </div>
-    </header>
-    <nav class="menu" id="menu" aria-label="Site menu" aria-hidden="true">
-      <div class="wrap menu-in">
-        <div class="menu-main">
-          <p class="eyebrow">Navigate</p>
-          <ol class="menu-links">
-            ${MENU.map(([h, l, d], i) => `<li><a href="${h}" data-img="${i}"${h === here ? ' aria-current="page"' : ''}><span class="mn">0${i + 1}</span><span class="mt"><strong>${l}</strong><small>${d}</small></span><span class="ma" aria-hidden="true">${I.arrow}</span></a></li>`).join('')}
-          </ol>
-        </div>
-        <aside class="menu-aside">
-          <div class="menu-media" aria-hidden="true">
-            ${MENU.map(([, l, , img], i) => `<figure class="${i === 0 ? 'is-on' : ''}" data-i="${i}"><img src="${img}" alt="" loading="lazy" width="1200" height="675"><figcaption>${l}</figcaption></figure>`).join('')}
-          </div>
-          <div class="menu-contact">
-            <div><h3>Visit</h3><p>No. 23/887, Tulasi Arcade, 3rd Floor,<br>28th Main Road, Jayanagar 9th Block, Bangalore 560069</p></div>
-            <div><h3>Talk to us</h3><p><a href="tel:+919845615892">+91 98456 15892</a><br><a href="mailto:soniqhifi@gmail.com">soniqhifi@gmail.com</a></p></div>
-            <a class="btn btn-amber" href="contact.html">Book a screening ${I.arrow}</a>
-          </div>
-        </aside>
-      </div>
-    </nav>`;
+    </header>`;
   }
   const nav = $('.nav'), burger = $('.burger'), menu = $('#menu');
   const setMenu = (open) => {
@@ -101,6 +80,17 @@
         else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
       }
     });
+  }
+
+  /* ---------- floating WhatsApp button (every page) ---------- */
+  if (!document.querySelector('.wa-float')) {
+    const wa = document.createElement('a');
+    wa.className = 'wa-float';
+    wa.href = 'https://wa.me/919845615892';
+    wa.target = '_blank'; wa.rel = 'noopener';
+    wa.setAttribute('aria-label', 'Chat with Soniq HiFi on WhatsApp');
+    wa.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>';
+    document.body.appendChild(wa);
   }
 
   /* ---------- toast / cart ---------- */
@@ -147,7 +137,7 @@
       const overHero = !!heroEl && y < heroEl.offsetTop + heroEl.offsetHeight - nav.offsetHeight;
       nav.classList.toggle('on-hero', overHero);
       nav.classList.toggle('is-solid', y > 30 && !overHero);
-      nav.classList.toggle('is-hidden', y > lastY && y > 500 && !menu.classList.contains('is-open'));
+      nav.classList.toggle('is-hidden', y > lastY && y > 500 && !(menu && menu.classList.contains('is-open')));
     }
     lastY = y;
     par.forEach((el) => {
@@ -212,7 +202,7 @@
     return `<article class="pc ${cls}">
       <div class="plinth">
         <span class="idx num">${String(i + 1).padStart(2, '0')}</span>
-        ${p.was ? `<span class="tag sale">Save ${Math.round((1 - p.price / p.was) * 100)}%</span>` : `<span class="tag">${esc(p.catLabel)}</span>`}
+        <span class="tag">${esc(p.catLabel)}</span>
         <span class="shadow" aria-hidden="true"></span>
         <img src="${p.img}" alt="${esc(p.brand)} ${esc(p.name)}" loading="lazy" width="363" height="365">
         ${p.preset ? `<button class="audition" type="button" data-audition="${p.preset}" data-title="${esc(p.brand + ' ' + p.name)}">${I.vol} Audition</button>` : ''}
@@ -220,8 +210,6 @@
       <div class="pc-body">
         <div class="pc-top"><span class="pc-brand">${esc(p.brand)}</span><span class="pc-cat">${esc(highlight(p))}</span></div>
         <h3 class="pc-name">${esc(p.name)}</h3>
-        <div class="pc-foot"><span class="pc-price">${p.was ? `<s>${inr(p.was)}</s>` : ''}${inr(p.price)}</span>
-          <span class="pc-actions"><button class="ic-btn" type="button" data-add="${p.id}" aria-label="Add ${esc(p.name)} to cart">${I.plus}</button></span></div>
       </div>
       <a class="pc-open" href="collection.html?p=${p.id}" data-open="${p.id}" aria-label="View details: ${esc(p.brand)} ${esc(p.name)}"></a>
     </article>`;
@@ -245,7 +233,6 @@
       $('[data-spot-name]', spot).textContent = p.name;
       $('[data-spot-desc]', spot).textContent = p.desc;
       $('[data-spot-specs]', spot).innerHTML = specRows(p);
-      $('[data-spot-price]', spot).innerHTML = `${p.was ? `<s>${inr(p.was)}</s>` : ''}${inr(p.price)}`;
       $('[data-spot-add]', spot).dataset.add = p.id;
       $('[data-spot-view]', spot).href = `collection.html?p=${p.id}`;
     };
@@ -294,13 +281,11 @@
           <span class="eyebrow">${esc(p.brand)} · ${esc(p.catLabel)}</span>
           <h2 class="head" id="pd-title">${esc(p.name)}</h2>
           <p class="lead">${esc(p.desc)}</p>
-          <div class="spot-price" style="color:var(--bone)">${p.was ? `<s>${inr(p.was)}</s>` : ''}${inr(p.price)}</div>
           <dl class="spec-list">${specRows(p)}</dl>
           <ul class="pd-perks"><li>${I.truck}Free insured shipping across India</li><li>${I.shield}Authorised dealer, official warranty</li><li>${I.ear}Book a private audition in Jayanagar</li></ul>
           <div class="pd-actions">
-            <button class="btn btn-amber" type="button" data-add="${p.id}">${I.bag} Add to cart</button>
             ${p.preset ? `<button class="btn btn-line" type="button" data-audition="${p.preset}" data-title="${esc(p.brand + ' ' + p.name)}">${I.vol} Audition</button>` : ''}
-            <a class="btn btn-line" href="contact.html">Book a demo</a>
+            <a class="btn btn-amber" href="contact.html">Book a demo</a>
           </div>
         </div>
         </div>`;
@@ -508,9 +493,7 @@
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.desc)}</p>
         <div class="fs-meta"><span>${esc(highlight(p))}</span><span>Official warranty</span><span>Demo in Jayanagar</span></div>
-        <div class="fs-buy"><span class="fs-price num">${p.was ? `<s>${inr(p.was)}</s>` : ''}${inr(p.price)}</span>
-          <button class="btn btn-ink" type="button" data-add="${p.id}">Add to cart ${I.arrow}</button>
-          <a class="link" href="collection.html?p=${p.id}" data-open="${p.id}">View details</a></div>
+        <div class="fs-buy"><a class="link" href="collection.html?p=${p.id}" data-open="${p.id}">View details</a></div>
       </article>`).join('');
     $('[data-fs-imgs]', fs).innerHTML = list.map((p, i) => `<img src="${p.img}" alt="${esc(p.brand)} ${esc(p.name)}" class="${i === 0 ? 'is-on' : ''}" width="363" height="365" loading="lazy">`).join('');
     $('[data-fs-dots]', fs).innerHTML = list.map((_, i) => `<i class="${i === 0 ? 'is-on' : ''}"></i>`).join('');
@@ -694,8 +677,10 @@
     };
     addEventListener('pointerup', up); addEventListener('pointercancel', up);
     const btn = $('.btn', copy);
-    ['pointerenter', 'focus'].forEach((ev) => btn.addEventListener(ev, () => { hot = true; }));
-    ['pointerleave', 'blur'].forEach((ev) => btn.addEventListener(ev, () => { hot = false; }));
+    if (btn) {
+      ['pointerenter', 'focus'].forEach((ev) => btn.addEventListener(ev, () => { hot = true; }));
+      ['pointerleave', 'blur'].forEach((ev) => btn.addEventListener(ev, () => { hot = false; }));
+    }
     function openPreview(i) {
       const tile = tiles[lay.img[i]]; focus = i;
       $('img', preview).src = tile.src; $('img', preview).alt = tile.title;
@@ -720,9 +705,9 @@
     const per = 360 / items.length;
     ring.innerHTML = items.map((pr, i) => `
       <div class="cg-item" data-i="${i}">
-        <a class="cg-card" href="collection.html?p=${pr.id}" data-open="${pr.id}" aria-label="${esc(pr.brand)} ${esc(pr.name)}, ${inr(pr.price)}">
+        <a class="cg-card" href="collection.html?p=${pr.id}" data-open="${pr.id}" aria-label="${esc(pr.brand)} ${esc(pr.name)}">
           <div class="plinth"><span class="shadow" aria-hidden="true"></span><img src="${pr.img}" alt="" loading="eager" decoding="async" width="363" height="365"></div>
-          <div class="cg-card-body"><span class="b">${esc(pr.brand)}</span><span class="n">${esc(pr.name)}</span><span class="p num">${inr(pr.price)}</span></div>
+          <div class="cg-card-body"><span class="b">${esc(pr.brand)}</span><span class="n">${esc(pr.name)}</span></div>
         </a>
       </div>`).join('');
     const itemEls = $$('.cg-item', ring);
@@ -743,7 +728,6 @@
       const pr = items[i];
       $('[data-cg-brand]', cgEl).textContent = `${pr.brand} · ${pr.catLabel}`;
       $('[data-cg-name]', cgEl).textContent = pr.name;
-      $('[data-cg-price]', cgEl).innerHTML = `${pr.was ? `<s style="font-size:.8rem;margin-right:.4rem;color:var(--text-dim)">${inr(pr.was)}</s>` : ''}${inr(pr.price)}`;
       const v = $('[data-cg-view]', cgEl); v.href = `collection.html?p=${pr.id}`; v.dataset.open = pr.id;
     }
     let cgVisible = false;
@@ -812,7 +796,7 @@
       <div class="wrap">
         <div class="foot-grid">
           <div class="foot-brand">
-            <a class="logo" href="index.html" aria-label="AUDIUNIQ HiFi home">AUDIUNIQ<i aria-hidden="true"></i><small>HiFi</small></a>
+            <a class="logo" href="index.html"><img src="assets/img/soniq-hifi-logo.png" alt="Soniq HiFi, Sound &amp; Cinema" width="612" height="131"></a>
             <p>Home cinema, high-end audio and automation for living rooms, home offices and auditoriums. Soniq HiFi Experience Centre, Bangalore.</p>
           </div>
           <nav aria-label="Footer: explore"><h3>Explore</h3><ul>
@@ -822,11 +806,12 @@
             <li><a href="collection.html?cat=speakers">Speakers</a></li><li><a href="collection.html?cat=amplifiers">Amplifiers</a></li>
             <li><a href="collection.html?cat=receivers">AV Receivers</a></li><li><a href="collection.html?cat=projectors">Projectors</a></li></ul></nav>
           <div><h3>Visit</h3>
-            <address>No. 23/887, Tulasi Arcade, 3rd Floor,<br>28th Main Road, Jayanagar 9th Block,<br>Bangalore 560069</address>
+            <address>No. 23/887, Tulasi Arcade, Ground &amp; 3rd Floor,<br>28th Main Road, Jayanagar 9th Block,<br>Bangalore 560069</address>
             <a class="link" href="https://www.google.com/maps/search/?api=1&query=Tulasi+Arcade+28th+Main+Road+Jayanagar+9th+Block+Bangalore" target="_blank" rel="noopener">Get directions ${ARR}</a>
           </div>
           <div><h3>Contact</h3>
             <a class="foot-big" href="tel:+919845615892">+91 98456 15892</a>
+            <a class="foot-big" href="tel:+919108913479">+91 91089 13479</a>
             <a class="foot-big" href="mailto:soniqhifi@gmail.com">soniqhifi@gmail.com</a>
           </div>
         </div>
