@@ -42,7 +42,7 @@
       <div class="wrap nav-in">
         <a class="logo" href="index.html"><img src="assets/img/soniq-hifi-logo.png" alt="Soniq HiFi, Sound &amp; Cinema" width="612" height="131"></a>
         <div class="nav-right">
-          <a class="nav-link" href="collection.html">Brands</a>
+          <a class="nav-link" href="index.html#brands">Brands</a>
           <a class="btn btn-amber nav-cta" href="contact.html">Contact us</a>
           <a class="nav-ig" href="https://www.instagram.com/soniq_hifi/" target="_blank" rel="noopener" aria-label="Soniq HiFi on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
           <button class="snd" type="button" data-snd aria-pressed="false" aria-label="Turn site sound on"><span class="snd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="snd-lbl" data-snd-lbl>Sound</span></button>
