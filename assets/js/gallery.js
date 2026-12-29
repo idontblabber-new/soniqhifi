@@ -147,3 +147,16 @@
     new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: 0.25 }).observe(v);
   });
 })();
+
+/* Home: automation teaser light switch */
+(() => {
+  const m = document.querySelector('[data-hm-auto]');
+  if (!m) return;
+  const sw = m.querySelector('.hm-auto-sw'), st = m.querySelector('.hm-auto-state');
+  sw.addEventListener('click', () => {
+    const on = sw.getAttribute('aria-checked') !== 'true';
+    sw.setAttribute('aria-checked', String(on));
+    m.classList.toggle('is-off', !on);
+    st.textContent = on ? 'Evening scene on' : 'Lights off';
+  });
+})();
