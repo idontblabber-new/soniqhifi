@@ -263,3 +263,19 @@
 @media (min-width: 861px) and (max-width: 1100px) and (hover: none) and (pointer: coarse) {
   .cscroll-card { transform: rotateX(calc(var(--crx, 0deg) * .2)) scale(var(--cs, 1)); }
 }
+
+/* ---------- header quick links: phones held sideways keep one row ---------- */
+@media (max-width: 950px) and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  :root { --nav-row: 56px; --nav-h: 56px; }
+  .nav-sub { display: none; }
+  .nav-right .nav-link { display: inline-flex; padding: 0 .5rem; font-size: .82rem; }
+}
+
+/* ---------- small phones: readable product tags, roomier header icons ---------- */
+@media (max-width: 360px) {
+  .tag { font-size: 11px; }
+}
+@media (max-width: 340px) {
+  .nav-ig { width: 34px; }
+  .nav-right .snd { min-width: 34px; min-height: 40px; }
+}

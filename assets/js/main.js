@@ -42,14 +42,19 @@
       <div class="wrap nav-in">
         <a class="logo" href="index.html"><img src="assets/img/soniq-hifi-logo.png" alt="Soniq HiFi, Sound &amp; Cinema" width="612" height="131"></a>
         <div class="nav-right">
-          <a class="nav-link" href="index.html#brands">Brands</a>
+          <a class="nav-link nav-link-work" href="work.html">Our work</a>
+          <a class="nav-link nav-link-auto" href="automation.html">Automation</a>
+          <a class="nav-link nav-link-brands" href="index.html#brands">Brands</a>
           <a class="btn btn-amber nav-cta" href="contact.html">Contact us</a>
           <a class="nav-ig" href="https://www.instagram.com/soniq_hifi/" target="_blank" rel="noopener" aria-label="Soniq HiFi on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
           <button class="snd" type="button" data-snd aria-pressed="false" aria-label="Turn site sound on"><span class="snd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="snd-lbl" data-snd-lbl>Sound</span></button>
         </div>
       </div>
+      <nav class="nav-sub" aria-label="Quick links"><a href="work.html">Our work</a><a href="automation.html">Automation</a><a href="index.html#brands">Brands</a></nav>
     </header>`;
   }
+  (() => { const here = location.pathname.split('/').pop() || 'index.html';
+    document.querySelectorAll('.nav-right .nav-link, .nav-sub a').forEach((a) => { if (a.getAttribute('href') === here) a.setAttribute('aria-current', 'page'); }); })();
   const nav = $('.nav'), burger = $('.burger'), menu = $('#menu');
   const setMenu = (open) => {
     menu.classList.toggle('is-open', open);
@@ -801,7 +806,7 @@
           </div>
           <nav aria-label="Footer: explore"><h3>Explore</h3><ul>
             <li><a href="index.html">Home</a></li><li><a href="collection.html">Collection</a></li>
-            <li><a href="rooms.html">Rooms &amp; Films</a></li><li><a href="index.html#hear">Sound Lab</a></li><li><a href="contact.html">Visit Us</a></li></ul></nav>
+            <li><a href="rooms.html">Rooms &amp; Films</a></li><li><a href="work.html">Our work</a></li><li><a href="automation.html">Home Automation</a></li><li><a href="index.html#hear">Sound Lab</a></li><li><a href="contact.html">Visit Us</a></li></ul></nav>
           <nav aria-label="Footer: collection"><h3>Collection</h3><ul>
             <li><a href="collection.html?cat=speakers">Speakers</a></li><li><a href="collection.html?cat=amplifiers">Amplifiers</a></li>
             <li><a href="collection.html?cat=receivers">AV Receivers</a></li><li><a href="collection.html?cat=projectors">Projectors</a></li></ul></nav>
@@ -909,4 +914,14 @@
     v.addEventListener('timeupdate', () => { if (v.currentTime >= end || v.currentTime < st - 0.3) { jump(); v.play().catch(() => {}); } });
   });
   sizeHS(); frame();
+})();
+
+/* Contact form: preselect the interest passed in the link, e.g. contact.html?interest=automation */
+(() => {
+  const sel = document.getElementById('interest');
+  const want = new URLSearchParams(location.search).get('interest');
+  if (!sel || !want) return;
+  const map = { automation: 'Home automation', cinema: 'Home cinema / Dolby Atmos', stereo: 'Stereo listening room' };
+  const opt = [...sel.options].find((o) => o.text === map[want]);
+  if (opt) sel.value = opt.value || opt.text;
 })();
