@@ -47,7 +47,7 @@
           <a class="nav-link nav-link-brands" href="index.html#brands">Brands</a>
           <a class="btn btn-amber nav-cta" href="contact.html">Contact us</a>
           <a class="nav-ig" href="https://www.instagram.com/soniq_hifi/" target="_blank" rel="noopener" aria-label="Soniq HiFi on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
-          <button class="snd" type="button" data-snd aria-pressed="false" aria-label="Turn site sound on"><span class="snd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="snd-lbl" data-snd-lbl>Sound</span></button>
+          <button class="snd" type="button" data-snd aria-pressed="false" aria-label="Turn site sound on"><svg class="snd-ic snd-ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></svg><svg class="snd-ic snd-ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.3 6.6a7.6 7.6 0 0 1 0 10.8"/></svg></button>
         </div>
       </div>
       <nav class="nav-sub" aria-label="Quick links"><a href="work.html">Our work</a><a href="automation.html">Automation</a><a href="index.html#brands">Brands</a></nav>
@@ -811,7 +811,7 @@
             <li><a href="collection.html?cat=speakers">Speakers</a></li><li><a href="collection.html?cat=amplifiers">Amplifiers</a></li>
             <li><a href="collection.html?cat=receivers">AV Receivers</a></li><li><a href="collection.html?cat=projectors">Projectors</a></li></ul></nav>
           <div><h3>Visit</h3>
-            <address>No. 23/887, Tulasi Arcade, Ground &amp; 3rd Floor,<br>28th Main Road, Jayanagar 9th Block,<br>Bangalore 560069</address>
+            <address>No. 23/887, Tulasi Arcade, Ground Floor,<br>28th Main Road, Jayanagar 9th Block,<br>Bangalore 560069</address>
             <a class="link" href="https://www.google.com/maps/search/?api=1&query=Tulasi+Arcade+28th+Main+Road+Jayanagar+9th+Block+Bangalore" target="_blank" rel="noopener">Get directions ${ARR}</a>
           </div>
           <div><h3>Contact</h3>
@@ -860,7 +860,8 @@
       sndBtn.setAttribute('aria-pressed', String(want));
       sndBtn.setAttribute('aria-label', want ? 'Turn site sound off' : 'Turn site sound on');
       sndBtn.classList.toggle('is-on', on && !ducked);
-      $('[data-snd-lbl]').textContent = want ? (started ? 'Sound on' : 'Tap for sound') : 'Sound off';
+      sndBtn.classList.toggle('is-playing', on);
+      sndBtn.title = on ? 'Sound on' : (want ? 'Tap anywhere for sound' : 'Sound off');
     };
     const apply = () => { if (want && started && !ducked) fadeTo(AMB_VOL); else fadeTo(0, 500); paint(); };
     const ensureCtx = () => { if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); } if (actx && actx.state === 'suspended') actx.resume(); return actx; };

@@ -29,6 +29,8 @@
     return `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${hh / h},0,0,1,0,${x0},${y0},0,1)`;
   }
   $('[data-ha-tv]').style.transform = quad(1280, 720, TV_QUAD);
+  const DOOR_QUAD = [[79, 572], [351, 580], [352, 728], [80, 735]];
+  $('[data-ha-door]').style.transform = quad(800, 440, DOOR_QUAD);
   $('[data-ha-curtains]').style.transform = quad(1000, 1000, CURTAIN_QUAD);
 
   // Fit the scene to the room box like object-fit: cover, centred on the action
@@ -207,12 +209,56 @@
     $('[data-ha-status]').textContent = bits.join(' · ');
   }
 
+  /* ---------- status label in the room ---------- */
+  const toastEl = $('[data-ha-toast]');
+  let toastT;
+  function say(msg, ms = 2600) {
+    toastEl.textContent = msg; toastEl.classList.add('is-in');
+    clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('is-in'), ms);
+  }
+
+  /* ---------- doorbell ---------- */
+  const bellRow = $('[data-dev="bell"]');
+  let bell = 'idle', bellT;
+  function chime() {
+    if (!soundOn) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      [[659, 0], [523, .42]].forEach(([f, d]) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(), t0 = ctx.currentTime + d;
+        o.type = 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(.18, t0 + .01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.1);
+        o.connect(g).connect(ctx.destination); o.start(t0); o.stop(t0 + 1.15);
+      });
+    } catch (e) { /* audio unavailable */ }
+  }
+  function setBell(s) {
+    bell = s; clearTimeout(bellT);
+    scene.classList.toggle('is-bell', s === 'ring');
+    scene.classList.toggle('is-unlocked', s === 'unlocked');
+    bellRow.classList.toggle('is-ringing', s === 'ring');
+    bellRow.classList.toggle('is-unlocked', s === 'unlocked');
+    bellRow.classList.toggle('is-on', s !== 'idle');
+    sub('bell', s === 'ring' ? 'Visitor at the door' : s === 'unlocked' ? 'Door unlocked' : 'Front door camera');
+    if (s === 'ring') { chime(); say('Doorbell · visitor at the front door', 4000); bellT = setTimeout(() => setBell('idle'), 45000); }
+    else if (s === 'unlocked') { say('Front door unlocked'); bellT = setTimeout(() => setBell('idle'), 3500); }
+  }
+
   /* ---------- input ---------- */
   function touched() { room.classList.add('is-touched'); }
 
   root.addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t || !root.contains(t)) return;
+
+    if (t.dataset.bell) {
+      const a = t.dataset.bell;
+      setBell(a === 'ring' ? 'ring' : a === 'unlock' ? 'unlocked' : 'idle');
+      if (a === 'ignore') say('Doorbell dismissed');
+      if (a !== 'ring') click();
+      touched(); return;
+    }
+    const acBefore = state.ac + ':' + state.temp;
 
     if (t.dataset.scene) { applyScene(t.dataset.scene); }
     else if (t.dataset.toggle) {
@@ -239,6 +285,7 @@
     } else return;
 
     click(); touched(); render();
+    if (state.ac + ':' + state.temp !== acBefore) say(state.ac ? `AC on · ${state.temp}°C · Cooling` : 'AC off');
   });
 
   range.addEventListener('input', () => { manual({ bright: +range.value, lights: true }); touched(); render(); });

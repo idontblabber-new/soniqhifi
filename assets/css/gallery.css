@@ -123,3 +123,85 @@ html.lb-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .hm-auto-on { transition: none; } }
 .hm-auto-txt .lead { margin-top: 1.1rem; }
 @media (max-width: 640px) { .hm-auto-try { left: auto; right: .7rem; } }
+
+/* ---------- Our Work: filters + project cards ---------- */
+.wk-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.wk-filters button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid var(--line-2); font-size: .9rem; color: var(--text-muted); transition: color var(--dur), background var(--dur), border-color var(--dur); }
+.wk-filters button span { font-size: .75rem; padding: .1rem .45rem; border-radius: 999px; background: rgba(255, 255, 255, .07); font-variant-numeric: tabular-nums; }
+.wk-filters button:hover { color: var(--text); border-color: rgba(255, 255, 255, .3); }
+.wk-filters button[aria-pressed="true"] { color: #140b05; background: var(--amber); border-color: var(--amber); }
+.wk-filters button[aria-pressed="true"] span { background: rgba(0, 0, 0, .15); }
+.wk-filters button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.wk-projects { --row: 260px; display: flex; flex-wrap: wrap; gap: 1rem; }
+.wk-projects::after { content: ""; flex: 999 1 0; }
+.pj { position: relative; display: block; flex: var(--ar) 1 calc(var(--ar) * var(--row)); aspect-ratio: var(--ar); overflow: hidden; border-radius: 16px; border: 1px solid var(--line); background: var(--ink-3); }
+.pj[hidden] { display: none; }
+.pj img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.pj::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, .78), transparent 55%); border-radius: inherit; box-shadow: inset 0 0 0 0 var(--amber); transition: box-shadow var(--dur); }
+.pj-cap { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 1rem 1.1rem 1.05rem; color: #fff; }
+.pj-cap small { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+.pj-cap b { display: block; margin-top: .2rem; font-size: 1.02rem; font-weight: 500; line-height: 1.3; }
+.pj-count { position: absolute; top: .75rem; right: .75rem; z-index: 1; display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .6rem; border-radius: 999px; background: rgba(10, 10, 9, .6); font-size: .78rem; color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.pj-count svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; }
+@media (hover: hover) { .pj:hover img { transform: scale(1.04); } .pj:hover::after { box-shadow: inset 0 0 0 2px rgba(255, 106, 43, .75); } }
+.pj:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+.wk-empty { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding: clamp(1.5rem, 4vw, 2.5rem); border: 1px dashed var(--line-2); border-radius: 18px; }
+.wk-empty[hidden] { display: none; }
+.wk-empty p { margin: 0; max-width: 52ch; color: var(--text-muted); line-height: 1.6; }
+.wk-empty b { display: block; color: var(--text); font-weight: 500; font-size: 1.1rem; margin-bottom: .3rem; }
+@media (max-width: 860px) { .wk-projects { --row: 170px; gap: .7rem; } .pj { border-radius: 12px; } .pj-cap { padding: .75rem .85rem .8rem; } .pj-cap b { font-size: .92rem; } }
+@media (max-width: 520px) {
+  .wk-projects { --row: 999px; }
+  .pj { flex-basis: 100%; }
+  .wk-filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) .25rem; scrollbar-width: none; }
+  .wk-filters::-webkit-scrollbar { display: none; }
+  .wk-filters button { flex: none; }
+}
+
+/* ---------- Project viewer ---------- */
+.pv { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; background: #070706; opacity: 0; transition: opacity .25s; }
+.pv[hidden] { display: none; }
+.pv.is-open { opacity: 1; }
+.pv-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: max(1rem, env(safe-area-inset-top)) clamp(1rem, 3vw, 2rem) .75rem; }
+.pv-type { margin: 0; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); }
+.pv-title { margin: .25rem 0 0; font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 500; letter-spacing: -.01em; }
+.pv-note { margin: .2rem 0 0; font-size: .85rem; color: var(--text-muted); }
+.pv-main { position: relative; flex: 1; min-height: 0; margin: 0 clamp(.5rem, 6vw, 5.5rem); }
+.pv-img { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; border-radius: 10px; opacity: 0; transition: opacity .3s; user-select: none; -webkit-user-drag: none; }
+.pv-img.is-in { opacity: 1; }
+.pv-btn { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border-radius: 50%; background: rgba(255, 255, 255, .08); color: #fff; transition: background var(--dur); }
+.pv-btn:hover { background: rgba(255, 255, 255, .16); }
+.pv-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.pv-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pv-prev, .pv-next { position: absolute; top: 50%; transform: translateY(-50%); z-index: 1; background: rgba(10, 10, 9, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.pv-prev { left: clamp(-4.5rem, -5vw, -.25rem); }
+.pv-next { right: clamp(-4.5rem, -5vw, -.25rem); }
+.pv-count { position: absolute; left: 50%; bottom: .6rem; transform: translateX(-50%); margin: 0; padding: .25rem .7rem; border-radius: 999px; background: rgba(10, 10, 9, .6); font-size: .8rem; color: #fff; font-variant-numeric: tabular-nums; pointer-events: none; }
+.pv-thumbs { display: flex; gap: .5rem; justify-content: safe center; overflow-x: auto; padding: .9rem clamp(1rem, 3vw, 2rem) max(1rem, env(safe-area-inset-bottom)); scrollbar-width: thin; }
+.pv-thumbs button { flex: none; width: 96px; height: 64px; padding: 0; border-radius: 8px; overflow: hidden; border: 2px solid transparent; opacity: .55; transition: opacity var(--dur), border-color var(--dur); }
+.pv-thumbs button:hover { opacity: .85; }
+.pv-thumbs button[aria-current="true"] { opacity: 1; border-color: var(--amber); }
+.pv-thumbs button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.pv-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.pv.is-single .pv-prev, .pv.is-single .pv-next, .pv.is-single .pv-count, .pv.is-single .pv-thumbs { display: none; }
+.pv.is-single .pv-main { margin-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+@media (max-width: 640px) {
+  .pv-main { margin: 0 .5rem; }
+  .pv-prev { left: .4rem; } .pv-next { right: .4rem; }
+  .pv-prev, .pv-next { width: 42px; height: 42px; }
+  .pv-thumbs button { width: 72px; height: 50px; }
+  .pv-note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .pv, .pv-img, .pj img { transition: none; } }
+
+/* ---------- project videos ---------- */
+.pv-vid { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 10px; background: #000; }
+.pv-vid[hidden], .pv-img[hidden] { display: none; }
+.pj-count .pj-play, .pj-count svg.pj-play { fill: currentColor; stroke: none; width: 12px; height: 12px; }
+.pj-sep { width: 1px; height: 12px; margin: 0 .2rem; background: rgba(255, 255, 255, .35); }
+.pj-vid { position: absolute; left: 50%; top: 50%; z-index: 1; display: grid; place-items: center; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; background: rgba(10, 10, 9, .55); border: 1px solid rgba(255, 255, 255, .3); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.pj-vid svg { width: 22px; height: 22px; margin-left: 3px; fill: #fff; }
+.pv-thumbs button { position: relative; }
+.pv-thumbs button.is-video svg { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; fill: #fff; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .7)); }
+@media (max-width: 520px) { .pj { max-height: 75vw; } }
+.pv-main.has-video .pv-count { top: .6rem; bottom: auto; }

@@ -94,32 +94,38 @@
     </div>
   </section>
 
-  <!-- Our work: perspective gallery (vanilla port of 21st.dev "Perspective Gallery", @sarmaasis) -->
-  <section class="section pg" id="work" style="padding-top:0" data-pg aria-roledescription="carousel" aria-labelledby="work-h" tabindex="0">
+  <!-- 5 · Flagships: circular 3D gallery (port of 21st.dev "Circular Gallery") -->
+  <section class="cg" data-cg aria-labelledby="fs-h">
+    <div class="cg-stage">
+      <div class="cg-bg" aria-hidden="true"><video data-loop-start="0.8" data-loop-end="8.3" src="assets/video/soniq-cinema.mp4" poster="assets/video/soniq-cinema-hero-poster.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+      <div class="wrap cg-head">
+        <div>
+          <p class="eyebrow">Flagships</p>
+          <h2 class="head h2" id="fs-h" style="margin-top:.75rem">Objects of <span class="amber">desire.</span></h2>
+        </div>
+        <div class="cg-now" aria-live="polite">
+          <p class="cg-now-brand" data-cg-brand></p>
+          <p class="cg-now-name" data-cg-name></p>
+          <div class="cg-now-row"><span class="cg-now-price num" data-cg-price></span>
+            <a class="btn btn-line" href="collection.html" data-cg-view>View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </div>
+      <div class="cg-scene" data-cg-scene><div class="cg-ring" data-cg-ring></div></div>
+      <p class="cg-hint">Scroll to turn the collection</p>
+    </div>
+  </section>
+
+  <!-- 6 · Product grid (tilt + spotlight) -->
+  <section class="section" aria-labelledby="grid-h">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="eyebrow rv">Our work</p>
-          <h2 class="head h2 rv rv-d1" id="work-h" style="margin-top:1rem">Rooms we've <span class="amber">built.</span></h2>
+          <p class="eyebrow rv">The collection</p>
+          <h2 class="head h2 rv rv-d1" id="grid-h" style="margin-top:1rem">Now <span class="amber">showing.</span></h2>
         </div>
-        <p class="lead rv rv-d2">Real home cinemas designed, acoustically treated and installed by our team across Bangalore.</p>
+        <a class="link rv" href="collection.html">Browse all 20 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-    </div>
-    <div class="pg-stage" data-pg-stage>
-        <div class="pg-card"><button type="button" aria-label="Blue-lit recliner cinema, Acoustic panels, raised seating" aria-current="false" data-full="assets/img/work/work-01.webp" data-cap="Blue-lit recliner cinema"><img src="assets/img/work/work-01-sm.webp" alt="Blue-lit recliner cinema: home cinema by Soniq HiFi" width="720" height="541" loading="lazy" decoding="async"><span class="pg-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="pg-cap"><b>Blue-lit recliner cinema</b><small>Acoustic panels, raised seating</small></span></button></div>
-        <div class="pg-card"><button type="button" aria-label="Blue cove theatre, Tiered seating, cove lighting" aria-current="false" data-full="assets/img/work/work-22.webp" data-cap="Blue cove theatre"><img src="assets/img/work/work-22-sm.webp" alt="Blue cove theatre: home cinema by Soniq HiFi" width="720" height="541" loading="lazy" decoding="async"><span class="pg-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="pg-cap"><b>Blue cove theatre</b><small>Tiered seating, cove lighting</small></span></button></div>
-        <div class="pg-card"><button type="button" aria-label="Gold-trim lounge cinema, Leather recliners, patterned carpet" aria-current="false" data-full="assets/img/work/work-44.webp" data-cap="Gold-trim lounge cinema"><img src="assets/img/work/work-44-sm.webp" alt="Gold-trim lounge cinema: home cinema by Soniq HiFi" width="720" height="540" loading="lazy" decoding="async"><span class="pg-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="pg-cap"><b>Gold-trim lounge cinema</b><small>Leather recliners, patterned carpet</small></span></button></div>
-        <div class="pg-card"><button type="button" aria-label="Light-line theatre, LED geometry, starlit ceiling" aria-current="false" data-full="assets/img/work/work-48.webp" data-cap="Light-line theatre"><img src="assets/img/work/work-48-sm.webp" alt="Light-line theatre: home cinema by Soniq HiFi" width="720" height="541" loading="lazy" decoding="async"><span class="pg-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="pg-cap"><b>Light-line theatre</b><small>LED geometry, starlit ceiling</small></span></button></div>
-        <div class="pg-card"><button type="button" aria-label="Framed-screen cinema, Blue cove ceiling, floor-standing speakers" aria-current="false" data-full="assets/img/work/work-30.webp" data-cap="Framed-screen cinema"><img src="assets/img/work/work-30-sm.webp" alt="Framed-screen cinema: home cinema by Soniq HiFi" width="720" height="539" loading="lazy" decoding="async"><span class="pg-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="pg-cap"><b>Framed-screen cinema</b><small>Blue cove ceiling, floor-standing speakers</small></span></button></div>
-        <div class="pg-card"><button type="button" aria-label="Multi-row private theatre, Red recliners, step lighting" aria-current="false" data-full="assets/img/work/work-60.webp" data-cap="Multi-row private theatre"><img src="assets/img/work/work-60-sm.webp" alt="Multi-row private theatre: home cinema by Soniq HiFi" width="720" height="540" loading="lazy" decoding="async"><span class="pg-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="pg-cap"><b>Multi-row private theatre</b><small>Red recliners, step lighting</small></span></button></div>
-    </div>
-    <div class="wrap pg-foot">
-      <div class="pg-ctrl">
-        <button type="button" aria-label="Previous project" data-pg-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-        <p aria-live="polite" data-pg-count>1 / 6</p>
-        <button type="button" aria-label="Next project" data-pg-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-      </div>
-      <a class="btn btn-amber" href="work.html">See all our work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <div class="p-grid" data-pgrid></div>
     </div>
   </section>
 
@@ -152,6 +158,35 @@
         </figcaption>
         <a class="hm-auto-try" href="automation.html">Try the live room <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </figure>
+    </div>
+  </section>
+
+  <!-- Our work: perspective gallery (vanilla port of 21st.dev "Perspective Gallery", @sarmaasis) -->
+  <section class="section pg" id="work" style="padding-top:0" data-pg aria-roledescription="carousel" aria-labelledby="work-h" tabindex="0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow rv">Our work</p>
+          <h2 class="head h2 rv rv-d1" id="work-h" style="margin-top:1rem">Rooms we've <span class="amber">built.</span></h2>
+        </div>
+        <p class="lead rv rv-d2">Real home cinemas designed, acoustically treated and installed by our team across Bangalore.</p>
+      </div>
+    </div>
+    <div class="pg-stage" data-pg-stage>
+        <div class="pg-card"><button type="button" aria-label="Blue-lit recliner cinema, Acoustic panels, raised seating" aria-current="false" data-full="assets/img/work/work-01.webp" data-project="concrete-red-recliner-theatre" data-cap="Blue-lit recliner cinema"><img src="assets/img/work/work-01-sm.webp" alt="Blue-lit recliner cinema: home cinema by Soniq HiFi" width="720" height="541" loading="lazy" decoding="async"><span class="pg-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="pg-cap"><b>Blue-lit recliner cinema</b><small>Acoustic panels, raised seating</small></span></button></div>
+        <div class="pg-card"><button type="button" aria-label="Blue cove theatre, Tiered seating, cove lighting" aria-current="false" data-full="assets/img/work/work-22.webp" data-project="blue-lit-concrete-theatre" data-cap="Blue cove theatre"><img src="assets/img/work/work-22-sm.webp" alt="Blue cove theatre: home cinema by Soniq HiFi" width="720" height="541" loading="lazy" decoding="async"><span class="pg-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="pg-cap"><b>Blue cove theatre</b><small>Tiered seating, cove lighting</small></span></button></div>
+        <div class="pg-card"><button type="button" aria-label="Gold-trim lounge cinema, Leather recliners, patterned carpet" aria-current="false" data-full="assets/img/work/work-44.webp" data-project="gold-trim-lounge-cinema" data-cap="Gold-trim lounge cinema"><img src="assets/img/work/work-44-sm.webp" alt="Gold-trim lounge cinema: home cinema by Soniq HiFi" width="720" height="540" loading="lazy" decoding="async"><span class="pg-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="pg-cap"><b>Gold-trim lounge cinema</b><small>Leather recliners, patterned carpet</small></span></button></div>
+        <div class="pg-card"><button type="button" aria-label="Light-line theatre, LED geometry, starlit ceiling" aria-current="false" data-full="assets/img/work/work-48.webp" data-project="gold-v-line-theatre" data-cap="Light-line theatre"><img src="assets/img/work/work-48-sm.webp" alt="Light-line theatre: home cinema by Soniq HiFi" width="720" height="541" loading="lazy" decoding="async"><span class="pg-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="pg-cap"><b>Light-line theatre</b><small>LED geometry, starlit ceiling</small></span></button></div>
+        <div class="pg-card"><button type="button" aria-label="Framed-screen cinema, Blue cove ceiling, floor-standing speakers" aria-current="false" data-full="assets/img/work/work-30.webp" data-project="blue-cove-cinema" data-cap="Framed-screen cinema"><img src="assets/img/work/work-30-sm.webp" alt="Framed-screen cinema: home cinema by Soniq HiFi" width="720" height="539" loading="lazy" decoding="async"><span class="pg-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="pg-cap"><b>Framed-screen cinema</b><small>Blue cove ceiling, floor-standing speakers</small></span></button></div>
+        <div class="pg-card"><button type="button" aria-label="Multi-row private theatre, Red recliners, step lighting" aria-current="false" data-full="assets/img/work/work-60.webp" data-project="private-multiplex" data-cap="Multi-row private theatre"><img src="assets/img/work/work-60-sm.webp" alt="Multi-row private theatre: home cinema by Soniq HiFi" width="720" height="540" loading="lazy" decoding="async"><span class="pg-zoom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="pg-cap"><b>Multi-row private theatre</b><small>Red recliners, step lighting</small></span></button></div>
+    </div>
+    <div class="wrap pg-foot">
+      <div class="pg-ctrl">
+        <button type="button" aria-label="Previous project" data-pg-prev><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+        <p aria-live="polite" data-pg-count>1 / 6</p>
+        <button type="button" aria-label="Next project" data-pg-next><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+      <a class="btn btn-amber" href="work.html">See all our work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </section>
 
@@ -195,41 +230,6 @@
         <li class="brand-tile" style="--s:0.69"><img src="assets/img/brands/tone-winner.webp" alt="Tone Winner" width="227" height="125" loading="lazy" decoding="async"></li>
         <li class="brand-tile" style="--s:0.94"><img src="assets/img/brands/vincent.webp" alt="Vincent" width="109" height="32" loading="lazy" decoding="async"></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- 5 · Flagships: circular 3D gallery (port of 21st.dev "Circular Gallery") -->
-  <section class="cg" data-cg aria-labelledby="fs-h">
-    <div class="cg-stage">
-      <div class="cg-bg" aria-hidden="true"><video data-loop-start="0.8" data-loop-end="8.3" src="assets/video/soniq-cinema.mp4" poster="assets/video/soniq-cinema-hero-poster.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
-      <div class="wrap cg-head">
-        <div>
-          <p class="eyebrow">Flagships</p>
-          <h2 class="head h2" id="fs-h" style="margin-top:.75rem">Objects of <span class="amber">desire.</span></h2>
-        </div>
-        <div class="cg-now" aria-live="polite">
-          <p class="cg-now-brand" data-cg-brand></p>
-          <p class="cg-now-name" data-cg-name></p>
-          <div class="cg-now-row"><span class="cg-now-price num" data-cg-price></span>
-            <a class="btn btn-line" href="collection.html" data-cg-view>View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-        </div>
-      </div>
-      <div class="cg-scene" data-cg-scene><div class="cg-ring" data-cg-ring></div></div>
-      <p class="cg-hint">Scroll to turn the collection</p>
-    </div>
-  </section>
-
-  <!-- 6 · Product grid (tilt + spotlight) -->
-  <section class="section" aria-labelledby="grid-h">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow rv">The collection</p>
-          <h2 class="head h2 rv rv-d1" id="grid-h" style="margin-top:1rem">Now <span class="amber">showing.</span></h2>
-        </div>
-        <a class="link rv" href="collection.html">Browse all 20 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="p-grid" data-pgrid></div>
     </div>
   </section>
 

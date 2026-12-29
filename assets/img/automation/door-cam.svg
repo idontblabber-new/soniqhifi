@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440">
+  <!-- Illustrated front-door camera view (generic visitor, not a real person) -->
+  <defs>
+    <radialGradient id="porch" cx="22%" cy="8%" r="75%">
+      <stop offset="0" stop-color="#ffd9a0"/>
+      <stop offset=".35" stop-color="#8a6a48"/>
+      <stop offset="1" stop-color="#1d1a17"/>
+    </radialGradient>
+    <linearGradient id="door" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#6b4a2e"/><stop offset="1" stop-color="#3a2617"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#2f5c8f"/><stop offset="1" stop-color="#1d3b60"/>
+    </linearGradient>
+    <linearGradient id="box" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#d9a868"/><stop offset="1" stop-color="#a87a44"/>
+    </linearGradient>
+    <radialGradient id="vig" cx="50%" cy="50%" r="70%">
+      <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".65"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="440" fill="url(#porch)"/>
+  <!-- wall and door behind the visitor -->
+  <rect x="470" y="40" width="250" height="400" fill="url(#door)"/>
+  <rect x="490" y="62" width="95" height="150" fill="none" stroke="#2a1b10" stroke-width="6"/>
+  <rect x="605" y="62" width="95" height="150" fill="none" stroke="#2a1b10" stroke-width="6"/>
+  <rect x="490" y="232" width="95" height="190" fill="none" stroke="#2a1b10" stroke-width="6"/>
+  <rect x="605" y="232" width="95" height="190" fill="none" stroke="#2a1b10" stroke-width="6"/>
+  <rect x="462" y="34" width="266" height="12" fill="#2a1f18"/>
+  <!-- porch lamp -->
+  <circle cx="175" cy="40" r="26" fill="#fff2d6"/>
+  <circle cx="175" cy="40" r="60" fill="#ffe2b0" opacity=".25"/>
+  <!-- floor -->
+  <rect y="400" width="800" height="40" fill="#141210"/>
+  <!-- visitor: shoulders, head, cap, parcel -->
+  <path d="M150 440 C160 330 215 290 300 282 L370 282 C455 290 510 330 520 440 Z" fill="url(#shirt)"/>
+  <path d="M300 282 L335 320 L370 282 Z" fill="#163050"/>
+  <rect x="312" y="240" width="46" height="50" rx="12" fill="#8a5a3c"/>
+  <ellipse cx="335" cy="190" rx="62" ry="72" fill="#9a6644"/>
+  <path d="M268 176 C270 118 300 98 338 98 C378 98 404 120 404 168 Z" fill="#1d3b60"/>
+  <path d="M398 166 C430 166 450 172 456 182 C436 186 410 184 398 180 Z" fill="#142a45"/>
+  <ellipse cx="312" cy="196" rx="6" ry="7" fill="#2b1a10"/>
+  <ellipse cx="358" cy="196" rx="6" ry="7" fill="#2b1a10"/>
+  <path d="M318 232 Q335 244 352 232" fill="none" stroke="#5a3522" stroke-width="5" stroke-linecap="round"/>
+  <rect x="196" y="318" width="190" height="122" rx="6" fill="url(#box)"/>
+  <path d="M196 352 H386" stroke="#8a6234" stroke-width="10"/>
+  <rect x="300" y="372" width="70" height="40" rx="4" fill="#f3ead8"/>
+  <path d="M310 384 H360 M310 396 H346" stroke="#8a7a62" stroke-width="4"/>
+  <ellipse cx="200" cy="350" rx="26" ry="20" fill="#9a6644"/>
+  <!-- camera look -->
+  <rect width="800" height="440" fill="url(#vig)"/>
+  <rect width="800" height="56" fill="#000" opacity=".55"/>
+  <circle cx="34" cy="28" r="10" fill="#ff3b3b"/>
+  <text x="54" y="37" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#fff">LIVE · Front door</text>
+  <text x="772" y="37" font-family="Arial, Helvetica, sans-serif" font-size="24" fill="#d8d8d8" text-anchor="end">Doorbell</text>
+</svg>

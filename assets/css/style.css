@@ -1112,3 +1112,11 @@ body { font-size: 1rem; line-height: 1.6; }
 @media (max-width: 1100px) { .brand-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .6rem; } }
 @media (max-width: 860px) { .brand-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; } }
 @media (max-width: 560px) { .brand-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .45rem; } .brand-tile { border-radius: 9px; padding: 8% 9%; } }
+
+/* ---------- Sound toggle: speaker icon only ---------- */
+.nav-right .snd { width: 40px; min-width: 40px; height: 40px; min-height: 40px; padding: 0; justify-content: center; border-radius: 50%; gap: 0; margin-right: -.35rem; }
+.snd-ic { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.snd-ic-on { display: none; }
+.snd.is-playing .snd-ic-on { display: block; }
+.snd.is-playing .snd-ic-off { display: none; }
+.snd.is-playing { color: var(--amber); }

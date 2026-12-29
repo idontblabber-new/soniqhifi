@@ -105,7 +105,7 @@
 
     btns.forEach((b, i) => b.addEventListener('click', () => {
       if (moved) return;
-      if (i === active) openLb(items, i); else setActive(i);
+      if (i === active) { if (b.dataset.project) location.href = 'work.html?project=' + encodeURIComponent(b.dataset.project); else openLb(items, i); } else setActive(i);
     }));
     prev.addEventListener('click', () => setActive(active - 1));
     next.addEventListener('click', () => setActive(active + 1));

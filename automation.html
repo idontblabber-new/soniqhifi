@@ -115,6 +115,18 @@
                 <button type="button" class="ha-switch" role="switch" data-toggle="tv" aria-checked="false" aria-labelledby="l-tv"><i></i></button>
               </div>
             </li>
+            <li class="ha-dev ha-dev-bell" data-dev="bell">
+              <div class="ha-dev-row">
+                <span class="ha-dev-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0"/></svg></span>
+                <span class="ha-dev-txt"><span class="ha-dev-name" id="l-bell">Doorbell</span><span class="ha-dev-sub" data-sub="bell">Front door camera</span></span>
+                <div class="ha-dev-ctl ha-bell-ctl">
+                  <button type="button" class="ha-pill" data-bell="ring">Ring bell</button>
+                  <button type="button" class="ha-pill ha-pill-go" data-bell="unlock">Unlock</button>
+                  <button type="button" class="ha-pill" data-bell="ignore">Ignore</button>
+                </div>
+              </div>
+              <div class="ha-bell-view"><img src="assets/img/automation/door-cam.svg" alt="Front door camera: a delivery person holding a parcel" width="800" height="440" loading="lazy"></div>
+            </li>
             <li class="ha-dev ha-dev-movie" data-dev="movie">
               <div class="ha-dev-row">
                 <span class="ha-dev-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM4 8l2.5-4.5M10 8l2.5-4.5M16 8l2.5-4.5M3.5 4h17"/></svg></span>
@@ -127,6 +139,7 @@
 
         <!-- Room -->
         <div class="ha-room" data-ha-room>
+          <p class="ha-toast" data-ha-toast aria-live="polite"></p>
           <div class="ha-scene" data-ha-scene>
             <div class="ha-plane">
               <img class="ha-l ha-base" alt="" draggable="false" src="assets/img/automation/room-night-1920.webp" srcset="assets/img/automation/room-night-1200.webp 1200w, assets/img/automation/room-night-1920.webp 1920w" sizes="(max-width: 860px) 100vw, 68vw">
@@ -155,14 +168,24 @@
               </div>
             </div>
 
+            <!-- Wall tablet: front-door camera when the bell rings -->
+            <div class="ha-door" data-ha-door aria-hidden="true">
+              <img src="assets/img/automation/door-cam.svg" alt="" width="800" height="440">
+              <div class="ha-door-bar"><span class="ha-door-ring">Someone is at the door</span><span class="ha-door-ok">Door unlocked</span></div>
+            </div>
+            <span class="ha-door-glow" aria-hidden="true"></span>
+
             <!-- Wall-mounted AC -->
             <div class="ha-ac" aria-hidden="true">
               <div class="ha-ac-body">
                 <span class="ha-ac-line"></span>
-                <span class="ha-ac-disp" data-ac-disp>24°</span>
-                <span class="ha-ac-led"></span>
                 <span class="ha-ac-flap"></span>
               </div>
+              <div class="ha-ac-screen">
+                <svg class="ha-ac-snow" viewBox="0 0 24 24"><path d="M12 2v20M4 6.5l16 11M20 6.5 4 17.5M9.5 3.5 12 6l2.5-2.5M9.5 20.5 12 18l2.5 2.5"/></svg>
+                <span class="ha-ac-disp" data-ac-disp>24°</span>
+              </div>
+              <span class="ha-ac-led"></span>
               <div class="ha-air"><i></i><i></i><i></i><i></i></div>
             </div>
 
