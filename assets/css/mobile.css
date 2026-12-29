@@ -279,3 +279,6 @@
   .nav-ig { width: 34px; }
   .nav-right .snd { min-width: 34px; min-height: 40px; }
 }
+/* sound toggle: icon button on phones */
+@media (max-width: 860px) { .nav-right .snd { width: 38px; min-width: 38px; height: 40px; padding: 0; } }
+@media (max-width: 340px) { .nav-right .snd { width: 34px; min-width: 34px; } }
